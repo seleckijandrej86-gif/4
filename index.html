@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гиперссылки и форма — задание 4 (Bootstrap)</title>
+
+<!-- Подключение CSS Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Минимальный кастомный CSS для сохранения оригинальных цветов из задания 3 -->
+<style>
+body {
+background-color: #f2f5f8;
+}
+.bg-custom-dark {
+background-color: #304b6b !important;
+}
+.text-custom-dark {
+color: #304b6b !important;
+}
+.border-custom-warning {
+border-color: #e9bd54 !important;
+}
+.bg-custom-warning {
+background-color: #e9bd54 !important;
+}
+.btn-custom-dark {
+background-color: #304b6b;
+color: white;
+border: none;
+}
+.btn-custom-dark:hover {
+background-color: #45688f;
+color: white;
+}
+/* Кастомные цвета строк таблицы как в задании 3 */
+.table-custom tbody tr:nth-child(odd) {
+background-color: #e5edf5;
+}
+.table-custom tbody tr:nth-child(even) {
+background-color: #fff4d9;
+}
+.table-custom th {
+background-color: #304b6b;
+color: white;
+border-color: #888;
+}
+.table-custom td {
+border-color: #888;
+}
+</style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Шапка -->
+<!-- Используется компонент Navbar с брейкпоинтом md (соответствует 768px из задания 3) -->
+<header class="bg-custom-dark text-white">
+<div class="container py-2">
+<nav class="navbar navbar-expand-md navbar-dark p-0">
+<div class="d-flex align-items-center">
+<div class="rounded-circle bg-custom-warning text-custom-dark fw-bold d-flex align-items-center justify-content-center fs-5" style="width: 55px; height: 55px;">
+Лого
+</div>
+<span class="navbar-brand ms-3 fs-4 mb-0">Мой учебный сайт</span>
+</div>
+
+<!-- Кнопка бургер-меню для мобильных -->
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- Меню -->
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto gap-md-3 mt-3 mt-md-0">
+<li class="nav-item">
+<a class="nav-link" href="#links">Ссылка 1</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#table">Ссылка 2</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#form">Ссылка 3</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</header>
+
+<!-- Основной контент -->
+<main class="container my-4 flex-grow-1">
+<!-- Сетка (Grid). Классы order-* меняют порядок элементов в зависимости от ширины экрана -->
+<div class="row">
+
+<!-- Список гиперссылок -->
+<!-- На мобильных order-2, на десктопе order-md-1 -->
+<section id="links" class="col-12 mb-4 order-2 order-md-1">
+<h2 class="text-custom-dark border-bottom border-2 border-custom-warning pb-2 mb-3">Список гиперссылок</h2>
+
+<ul>
+<li class="mb-2"><a href="http://kubsu.ru">Главная страница КУБГУ (HTTP)</a></li>
+<li class="mb-2"><a href="https://kubsu.ru">Главная страница КУБГУ (HTTPS)</a></li>
+<li class="mb-2">
+<a href="https://kubsu.ru">
+<img src="https://kubsu.ru/sites/default/files/logo.png" alt="Логотип КУБГУ" width="150" class="img-fluid">
+</a>
+</li>
+<li class="mb-2"><a href="/about.html">Внутренняя страница сайта</a></li>
+<li class="mb-2"><a href="/">Главная страница сайта</a></li>
+<li class="mb-2"><a href="#form">Перейти к форме</a></li>
+<li class="mb-2"><a href="/search?name=Ivan&amp;age=20&amp;city=Krasnodar">Ссылка с тремя параметрами</a></li>
+<li class="mb-2"><a href="/page?id=123">Страница с параметром id</a></li>
+<li class="mb-2"><a href="page.html">Страница в текущем каталоге</a></li>
+<li class="mb-2"><a href="about/page.html">Страница в каталоге about</a></li>
+<li class="mb-2"><a href="../page.html">Страница уровнем выше</a></li>
+<li class="mb-2"><a href="../../page.html">Страница двумя уровнями выше</a></li>
+<li class="mb-2">
+<p>Узнать больше об университете можно на <a href="https://kubsu.ru">официальном сайте Кубанского государственного университета</a>.</p>
+</li>
+<li class="mb-2"><a href="https://developer.mozilla.org/ru/docs/Web/HTML#ссылки">Раздел о ссылках на MDN</a></li>
+
+<!-- Карта изображений -->
+<li class="mb-2">
+<p>КубГУ и Википедия:</p>
+<img src="images.png" alt="Логотипы КубГУ и Википедии" width="1179" height="592" usemap="#logomap" class="img-fluid d-block">
+<map name="logomap" id="logomap">
+<area shape="rect" coords="0,0,589,592" href="https://kubsu.ru/" alt="КубГУ" title="Перейти на сайт КубГУ" target="_blank">
+<area shape="circle" coords="885,296,190" href="https://ru.wikipedia.org/" alt="Википедия" title="Перейти в Википедию" target="_blank">
+</map>
+</li>
+
+<li class="mb-2"><a href="">Ссылка с пустым href</a></li>
+<li class="mb-2"><a>Ссылка без href</a></li>
+<li class="mb-2"><a href="https://example.com" rel="nofollow">Ссылка с rel="nofollow"</a></li>
+<li class="mb-2"><a href="https://example.com" rel="noindex">Ссылка с rel="noindex"</a></li>
+
+<li class="mb-2">
+<p>Нумерованный список ссылок с подсказками title:</p>
+<ol>
+<li class="mb-1"><a href="https://kubsu.ru" title="Официальный сайт Кубанского государственного университета">Сайт КУБГУ</a></li>
+<li class="mb-1"><a href="https://developer.mozilla.org" title="Справочник по HTML, CSS и JavaScript">MDN Web Docs</a></li>
+<li class="mb-1"><a href="https://html.spec.whatwg.org/" title="Официальная спецификация HTML">Спецификация HTML</a></li>
+</ol>
+</li>
+<li class="mb-2"><a href="ftp://username:password@ftp.example.com/file.txt">Файл на FTP-сервере</a></li>
+</ul>
+</section>
+
+<!-- Таблица -->
+<!-- На мобильных order-1, на десктопе order-md-2 -->
+<section id="table" class="col-12 mb-4 order-1 order-md-2">
+<h2 class="text-custom-dark border-bottom border-2 border-custom-warning pb-2 mb-3">Таблица</h2>
+
+<!-- table-responsive добавляет горизонтальный скролл на мобильных -->
+<div class="table-responsive">
+<table class="table table-bordered table-custom align-middle">
+<thead>
+<tr>
+<th>№</th>
+<th>Имя</th>
+<th>Предмет</th>
+<th>Оценка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Андрей</td>
+<td>HTML</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Иван</td>
+<td>CSS</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Мария</td>
+<td>HTML</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Елена</td>
+<td>CSS</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Сергей</td>
+<td>JavaScript</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6</td>
+<td colspan="2">Итоговая оценка группы</td>
+<td>4.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- Форма -->
+<!-- На мобильных и десктопе order-3 -->
+<section id="form" class="col-12 mb-4 order-3">
+<h2 class="text-custom-dark border-bottom border-2 border-custom-warning pb-2 mb-3">Форма</h2>
+
+<form action="#" method="post" style="max-width: 550px;">
+
+<div class="mb-3">
+<label for="fullname" class="form-label">ФИО:</label>
+<input type="text" class="form-control" id="fullname" name="fullname" required>
+</div>
+
+<div class="mb-3">
+<label for="phone" class="form-label">Телефон:</label>
+<input type="tel" class="form-control" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required>
+</div>
+
+<div class="mb-3">
+<label for="email" class="form-label">E-mail:</label>
+<input type="email" class="form-control" id="email" name="email" required>
+</div>
+
+<div class="mb-3">
+<label for="birthdate" class="form-label">Дата рождения:</label>
+<input type="date" class="form-control" id="birthdate" name="birthdate" required>
+</div>
+
+<fieldset class="mb-3">
+<legend class="fs-6 mb-2">Пол:</legend>
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="gender" id="genderMale" value="male" required>
+<label class="form-check-label" for="genderMale">Мужской</label>
+</div>
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="gender" id="genderFemale" value="female">
+<label class="form-check-label" for="genderFemale">Женский</label>
+</div>
+</fieldset>
+
+<div class="mb-3">
+<label for="languages" class="form-label">Любимый язык программирования:</label>
+<select class="form-select" id="languages" name="languages[]" multiple size="6" required>
+<option value="Pascal">Pascal</option>
+<option value="C">C</option>
+<option value="C++">C++</option>
+<option value="JavaScript">JavaScript</option>
+<option value="PHP">PHP</option>
+<option value="Python">Python</option>
+<option value="Java">Java</option>
+<option value="Haskell">Haskell</option>
+<option value="Clojure">Clojure</option>
+<option value="Prolog">Prolog</option>
+<option value="Scala">Scala</option>
+</select>
+<div class="form-text">Для выбора нескольких вариантов удерживайте Ctrl (или Command на macOS).</div>
+</div>
+
+<div class="mb-3">
+<label for="biography" class="form-label">Биография:</label>
+<textarea class="form-control" id="biography" name="biography" rows="5" placeholder="Расскажите о себе..."></textarea>
+</div>
+
+<div class="mb-3 form-check">
+<input type="checkbox" class="form-check-input" id="contract" name="contract" value="accepted" required>
+<label class="form-check-label" for="contract">С контрактом ознакомлен(а)</label>
+</div>
+
+<button type="submit" class="btn btn-custom-dark">Сохранить</button>
+
+</form>
+</section>
+
+</div>
+</main>
+
+<!-- Подвал -->
+<footer class="bg-custom-dark text-white py-3 mt-auto">
+<div class="container">
+<p class="mb-0">(c) Селецкий Андрей</p>
+</div>
+</footer>
+
+<!-- Подключение JS Bootstrap (необходим для работы бургер-меню) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
