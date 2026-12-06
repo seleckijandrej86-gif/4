@@ -54,7 +54,6 @@ border-color: #888;
 <body class="d-flex flex-column min-vh-100">
 
 <!-- Шапка -->
-<!-- Используется компонент Navbar с брейкпоинтом md (соответствует 768px из задания 3) -->
 <header class="bg-custom-dark text-white">
 <div class="container py-2">
 <nav class="navbar navbar-expand-md navbar-dark p-0">
@@ -94,7 +93,6 @@ border-color: #888;
 <div class="row">
 
 <!-- Список гиперссылок -->
-<!-- На мобильных order-2, на десктопе order-md-1 -->
 <section id="links" class="col-12 mb-4 order-2 order-md-1">
 <h2 class="text-custom-dark border-bottom border-2 border-custom-warning pb-2 mb-3">Список гиперссылок</h2>
 
@@ -120,13 +118,18 @@ border-color: #888;
 </li>
 <li class="mb-2"><a href="https://developer.mozilla.org/ru/docs/Web/HTML#ссылки">Раздел о ссылках на MDN</a></li>
 
-<!-- Карта изображений -->
+<!-- Карта изображений (УМЕНЬШЕНА) -->
 <li class="mb-2">
 <p>КубГУ и Википедия:</p>
-<img src="images.png" alt="Логотипы КубГУ и Википедии" width="1179" height="592" usemap="#logomap" class="img-fluid d-block">
+<!-- Изменены размеры: width="600" height="301" -->
+<img src="images.png" alt="Логотипы КубГУ и Википедии" width="600" height="301" usemap="#logomap" class="img-fluid d-block mb-3">
+
 <map name="logomap" id="logomap">
-<area shape="rect" coords="0,0,589,592" href="https://kubsu.ru/" alt="КубГУ" title="Перейти на сайт КубГУ" target="_blank">
-<area shape="circle" coords="885,296,190" href="https://ru.wikipedia.org/" alt="Википедия" title="Перейти в Википедию" target="_blank">
+<!-- Пересчитанная зона для КубГУ -->
+<area shape="rect" coords="0,0,300,301" href="https://kubsu.ru/" alt="КубГУ" title="Перейти на сайт КубГУ" target="_blank">
+
+<!-- Пересчитанная зона для Википедии -->
+<area shape="circle" coords="450,150,96" href="https://ru.wikipedia.org/" alt="Википедия" title="Перейти в Википедию" target="_blank">
 </map>
 </li>
 
@@ -148,11 +151,9 @@ border-color: #888;
 </section>
 
 <!-- Таблица -->
-<!-- На мобильных order-1, на десктопе order-md-2 -->
 <section id="table" class="col-12 mb-4 order-1 order-md-2">
 <h2 class="text-custom-dark border-bottom border-2 border-custom-warning pb-2 mb-3">Таблица</h2>
 
-<!-- table-responsive добавляет горизонтальный скролл на мобильных -->
 <div class="table-responsive">
 <table class="table table-bordered table-custom align-middle">
 <thead>
@@ -205,7 +206,6 @@ border-color: #888;
 </section>
 
 <!-- Форма -->
-<!-- На мобильных и десктопе order-3 -->
 <section id="form" class="col-12 mb-4 order-3">
 <h2 class="text-custom-dark border-bottom border-2 border-custom-warning pb-2 mb-3">Форма</h2>
 
@@ -286,7 +286,7 @@ border-color: #888;
 </div>
 </footer>
 
-<!-- Подключение JS Bootstrap (необходим для работы бургер-меню) -->
+<!-- Подключение JS Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
